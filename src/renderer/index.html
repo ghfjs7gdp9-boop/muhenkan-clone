@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+<title>Muhenkan風 ローマ字変換</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>ローマ字一括変換</h1>
+    <p class="hint" id="hotkey-hint"></p>
+  </header>
+
+  <label class="label" for="input">ローマ字で最後まで打つ（変換しない・消さない）</label>
+  <textarea id="input" rows="5" placeholder="asitanokaigiha10jikarakaisidesu." spellcheck="false"></textarea>
+
+  <div class="row">
+    <button id="convert" class="primary">変換</button>
+    <button id="paste">コピーして貼り付け</button>
+    <button id="copy">コピーだけ</button>
+    <button id="clear" class="ghost">クリア</button>
+  </div>
+
+  <label class="label" for="result">変換結果</label>
+  <div id="result" class="result" aria-live="polite"></div>
+  <p id="status" class="status"></p>
+
+  <footer>
+    Enter: 変換して貼り付け / Shift+Enter: 改行 / Esc: 閉じる。
+    変換時に文章はGoogleへ送られます。パスワードや機密情報は入力しないでください。
+  </footer>
+</main>
+<script src="../paste-flow.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>
